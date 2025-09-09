@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendario PCTO 2025-2026 - IIS Mendel Villa Cortese</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="description" content="Calendario delle attività PCTO dell'IIS Mendel di Villa Cortese">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    
+    <style>
+        /* Animazioni e effetti */
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .pulse-notification { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
+        
+        .bounce { animation: bounce 1s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } 60% { transform: translateY(-5px); } }
+        
+        .float { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        
+        .glow { animation: glow 2s ease-in-out infinite alternate; }
+        @keyframes glow { from { box-shadow: 0 0 5px #3b82f6; } to { box-shadow: 0 0 20px #3b82f6, 0 0 30px #3b82f6; } }
+        
+        /* Gradienti moderni */
+        .bg-gradient-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .bg-gradient-secondary { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .bg-gradient-success { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .bg-gradient-warning { background: linear-gradient(135deg, #f5af19 0%, #f12711 100%); }
+        .bg-gradient-info { background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); }
+        
+        /* Effetti hover migliorati */
+        .hover-scale { transition: transform 0.2s ease; }
+        .hover-scale:hover { transform: scale(1.05); }
+        
+        .hover-glow { transition: all 0.3s ease; }
+        .hover-glow:hover { box-shadow: 0 10px 25px rgba(0,0,0,0.1), 0 0 20px rgba(59, 130, 246, 0.3); }
+        
+        /* Card moderne */
+        .modern-card { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px); 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        .modern-card:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        /* Header migliorato */
+        .hero-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Navigation migliorata */
+        .nav-modern {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 8px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .nav-btn-modern {
+            border-radius: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .nav-btn-modern.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Install button styles */
+        #installButton { 
+            display: none; 
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+        }
+        #installButton.show { display: inline-flex; }
+        
+        /* Icone animate */
+        .icon-bounce { animation: iconBounce 2s ease-in-out infinite; }
+        @keyframes iconBounce { 
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); } 
+            40% { transform: translateY(-3px); } 
+            60% { transform: translateY(-1px); } 
+        }
+        
+        /* Classe card attività migliorata */
+        .activity-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .activity-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+        }
+        .activity-card:hover {
+            transform: translateX(5px);
+            box-shadow: -5px 10px 25px rgba(0,0,0,0.15);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-6xl mx-auto p-4 md:p-6">
+        <!-- Header -->
+        <header class="hero-header rounded-lg shadow-lg p-4 md:p-6 mb-6 modern-card relative z-10">
+            <div class="relative z-10">
+                <h1 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2 float">
+                    📚 Calendario PCTO 2025-2026 dell'IIS Mendel - Via Ferrazzi 15 - 20035 - Villa Cortese (MI)
+                </h1>
+                <p class="mb-3 opacity-90">✨ Gestisci le notifiche per le attività PCTO delle tue classi ✨</p>
+                <div class="text-sm bg-white/20 backdrop-blur-sm p-3 rounded-lg border border-white/30">
+                    <p class="font-medium">🏫 Questa App è stata creata dal <span class="font-bold text-yellow-300">Team Buone Pratiche</span> dell'IIS MENDEL di Villa Cortese (MI)</p>
+                </div>
+                
+                <!-- Install Button -->
+                <button id="installButton" class="mt-3 text-white px-6 py-3 rounded-full font-bold transition-all duration-300 hover:scale-105 hover-glow bounce">
+                    📱 Installa App sul Telefono
+                </button>
+                
+                <!-- Statistics -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="bg-gradient-primary text-white p-4 rounded-xl hover-scale">
+                        <h3 class="font-bold text-sm mb-1">🎯 Classi Selezionate</h3>
+                        <p class="text-3xl font-black" id="classiSelezionateCount">0</p>
+                        <div class="icon-bounce inline-block">🎪</div>
+                    </div>
+                    <div class="bg-gradient-success text-white p-4 rounded-xl hover-scale">
+                        <h3 class="font-bold text-sm mb-1">📋 Attività Monitorate</h3>
+                        <p class="text-3xl font-black" id="attivitaMonitorateCount">0</p>
+                        <div class="icon-bounce inline-block">📊</div>
+                    </div>
+                    <div class="bg-gradient-warning text-white p-4 rounded-xl hover-scale">
+                        <h3 class="font-bold text-sm mb-1">🔔 Notifiche</h3>
+                        <p class="text-xl font-black" id="notificheStatus">❌ Disabilitate</p>
+                        <div class="icon-bounce inline-block">⚡</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-modern mx-auto max-w-4xl mb-6 fade-in">
+            <div class="flex flex-wrap gap-2 justify-center">
+                <button onclick="showView('selezione')" id="nav-selezione" class="nav-btn nav-btn-modern active px-6 py-3 font-bold transition-all duration-300">
+                    ✅ Seleziona Classi
+                </button>
+                <button onclick="showView('calendario')" id="nav-calendario" class="nav-btn nav-btn-modern px-6 py-3 font-bold transition-all duration-300 text-gray-700 hover:text-white hover:bg-gradient-primary">
+                    📅 Calendario
+                </button>
+                <button onclick="showView('impostazioni')" id="nav-impostazioni" class="nav-btn nav-btn-modern px-6 py-3 font-bold transition-all duration-300 text-gray-700 hover:text-white hover:bg-gradient-primary">
+                    ⚙️ Impostazioni
+                </button>
+            </div>
+        </nav>
+
+        <!-- Content Sections -->
+        <main>
+            <!-- Selezione Classi -->
+            <section id="view-selezione" class="view-section modern-card rounded-xl shadow-lg p-6 hover-glow">
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent mb-2">🎯 Seleziona le Classi da Monitorare</h2>
+                    <p class="text-gray-600 text-lg">✨ Scegli le classi per le quali vuoi ricevere notifiche quando iniziano le attività PCTO ✨</p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4" id="classiContainer">
+                    <!-- Le classi verranno inserite qui dinamicamente -->
+                </div>
+                
+                <div id="classiSelezionateInfo" class="mt-8 p-6 bg-gradient-info rounded-xl shadow-inner hidden">
+                    <h3 class="font-bold text-purple-800 mb-4 text-xl">🌟 Classi Selezionate:</h3>
+                    <div class="flex flex-wrap gap-3" id="classiSelezionateList"></div>
+                </div>
+            </section>
+
+            <!-- Calendario -->
+            <section id="view-calendario" class="view-section hidden space-y-8">
+                <!-- Prossime attività -->
+                <div class="modern-card rounded-xl shadow-lg p-6 hover-glow">
+                    <div class="flex items-center mb-6">
+                        <div class="text-4xl mr-4 bounce">🔔</div>
+                        <h2 class="text-3xl font-bold bg-gradient-secondary bg-clip-text text-transparent">Prossime Attività</h2>
+                    </div>
+                    <div id="prossimiAttivitaContainer">
+                        <div class="text-center py-8">
+                            <div class="text-6xl mb-4 float">🎭</div>
+                            <p class="text-gray-600 text-lg">Seleziona almeno una classe per vedere le attività !</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calendario completo -->
+                <div class="modern-card rounded-xl shadow-lg p-6 hover-glow">
+                    <div class="flex items-center mb-6">
+                        <div class="text-4xl mr-4 float">📅</div>
+                        <h2 class="text-3xl font-bold bg-gradient-primary bg-clip-text text-transparent">Calendario Completo</h2>
+                    </div>
+                    
+                    <!-- Legenda & Guida rapida -->
+                    <div class="modern-card rounded-xl p-4 md:p-5 mb-6 border border-gray-200">
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Legenda</h3>
+                                <ul class="text-sm leading-6">
+                                    <li>🔥 <strong>Oggi</strong> – attività che si svolge nella giornata odierna.</li>
+                                    <li>⚡ <strong>Prossima</strong> – attività entro i prossimi 7 giorni.</li>
+                                    <li>📚 <strong>Calendario</strong> – altre attività (future o passate).</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-lg mb-2">Guida rapida</h3>
+                                <ol class="text-sm leading-6 list-decimal ml-5">
+                                    <li><strong>Seleziona le classi</strong> nella scheda iniziale.</li>
+                                    <li>Consulta <strong>Prossime Attività</strong> per gli eventi imminenti.</li>
+                                    <li>Apri <strong>Calendario Completo</strong> per l’elenco di tutte le attività delle classi scelte.</li>
+                                    <li>Attiva le <strong>notifiche</strong> (se supportate) per un promemoria automatico.</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="calendarioCompletoContainer">
+                        <div class="text-center py-8">
+                            <div class="text-6xl mb-4 glow">✨</div>
+                            <p class="text-gray-600 text-lg">Seleziona delle classi per vedere il calendario completo!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Impostazioni -->
+            <section id="view-impostazioni" class="view-section hidden modern-card rounded-xl shadow-lg p-6 hover-glow">
+                <div class="text-center mb-8">
+                    <div class="text-5xl mb-4 bounce">⚙️</div>
+                    <h2 class="text-3xl font-bold bg-gradient-warning bg-clip-text text-transparent">Impostazioni Notifiche</h2>
+                </div>
+                
+                <div class="space-y-8">
+                    <!-- Status notifiche -->
+                    <div class="p-6 rounded-xl border-2 border-dashed border-gray-300 hover:border-blue-500 transition-all duration-300 hover-scale">
+                        <h3 class="font-bold text-xl mb-3 text-gray-800">📡 Stato Notifiche</h3>
+                        <div class="flex items-center gap-2 mb-4" id="notificheStatusDetail">
+                            <div class="text-red-600 flex items-center text-lg">
+                                ❌ Notifiche disabilitate
+                            </div>
+                        </div>
+                        <button id="enableNotificationsBtn" class="px-6 py-3 bg-gradient-primary text-white rounded-full hover:scale-105 transition-all duration-300 font-bold">
+                            🚀 Abilita Notifiche 
+                        </button>
+                    </div>
+
+                    <!-- Notifiche intelligenti -->
+                    <div class="p-6 rounded-xl border-2 border-dashed border-gray-300 hover:border-green-500 transition-all duration-300 hover-scale">
+                        <h3 class="font-bold text-xl mb-3 text-gray-800">🔔 Notifiche Intelligenti</h3>
+                        <p class="text-gray-600 mb-4 text-lg">Ricevi una notifica quando una classe inizia il PCTO ✨</p>
+                        <div class="flex flex-wrap gap-3">
+                            <button onclick="setTipoNotifica('giorno_prima')" class="notifica-btn bg-gradient-primary text-white px-6 py-3 rounded-full font-bold transition-all duration-300 hover-scale glow" data-selected="true">
+                                📅 Il Giorno Prima ⭐
+                            </button>
+                            <button onclick="setTipoNotifica('stesso_giorno')" class="notifica-btn bg-gray-200 text-gray-700 hover:bg-gradient-info hover:text-white px-6 py-3 rounded-full font-bold transition-all duration-300 hover-scale">
+                                🌅 La Mattina Stessa
+                            </button>
+                        </div>
+                        <div class="mt-4 p-4 bg-blue-50 rounded-lg">
+                            <p class="text-sm text-blue-700">
+                                💡 <strong>Esempio:</strong> Se la 4PB inizia il PCTO lunedì 22 settembre, riceverai la notifica domenica 21 sera!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Info notifiche -->
+                    <div class="p-6 rounded-xl bg-gradient-info border-2 border-blue-200 hover:border-blue-400 transition-all duration-300">
+                        <h3 class="font-bold text-xl mb-3 text-blue-800">ℹ️ Come Funzionano le Notifiche</h3>
+                        <div class="space-y-3 text-blue-700">
+                            <div class="flex items-start gap-3">
+                                <span class="text-2xl">🔔</span>
+                                <div>
+                                    <p class="font-semibold">Notifiche Intelligenti</p>
+                                    <p class="text-sm">Ricevi una notifica quando una classe inizia il PCTO - scegli se il giorno prima o la mattina stessa!</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-2xl">📅</span>
+                                <div>
+                                    <p class="font-semibold">Il Giorno Prima (consigliato)</p>
+                                    <p class="text-sm">Notifica alle 18:00 del giorno precedente - così hai tempo per prepararti!</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-2xl">🌅</span>
+                                <div>
+                                    <p class="font-semibold">La Mattina Stessa</p>
+                                    <p class="text-sm">Notifica alle 7:30 del giorno del PCTO - per un promemoria dell'ultimo minuto!</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="text-2xl">💡</span>
+                                <div>
+                                    <p class="font-semibold">Suggerimento</p>
+                                    <p class="text-sm">Installa l'app sul telefono per un'esperienza migliore! Usa il pulsante "📱 Installa App" in alto.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Statistiche -->
+                    <div class="p-6 rounded-xl border-2 border-dashed border-gray-300 hover:border-purple-500 transition-all duration-300 hover-scale">
+                        <h3 class="font-bold text-xl mb-4 text-gray-800">📊 Statistiche </h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="text-center p-4 bg-gradient-info rounded-lg hover-scale">
+                                <div class="text-2xl font-black text-purple-800">15</div>
+                                <div class="text-sm text-purple-600 font-bold">Classi Totali 🎪</div>
+                            </div>
+                            <div class="text-center p-4 bg-gradient-success rounded-lg hover-scale">
+                                <div class="text-2xl font-black text-blue-800" id="totalAttivita">159</div>
+                                <div class="text-sm text-blue-600 font-bold">Attività Totali 📚</div>
+                            </div>
+                            <div class="text-center p-4 bg-gradient-warning rounded-lg hover-scale">
+                                <div class="text-2xl font-black text-orange-800" id="classiMonitorate">0</div>
+                                <div class="text-sm text-orange-600 font-bold">Classi Monitorate 👀</div>
+                            </div>
+                            <div class="text-center p-4 bg-gradient-secondary rounded-lg hover-scale">
+                                <div class="text-2xl font-black text-pink-800" id="notificheInviate">0</div>
+                                <div class="text-sm text-pink-600 font-bold">Notifiche Inviate 🚀</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gradient-primary text-white px-6 py-4 rounded-2xl shadow-xl transform translate-x-full transition-all duration-500 z-50">
+        <div class="flex items-center gap-3">
+            <div class="text-2xl" id="toastIcon">🎉</div>
+            <span id="toastMessage" class="font-bold">Messaggio</span>
+            <button onclick="hideToast()" class="ml-2 text-white/80 hover:text-white transition-colors text-xl">✕</button>
+        </div>
+    </div>
+
+    <script>
+        // Dati PCTO CORRETTI - Letti in verticale dal PDF
+        const pctoData = {
+            classi: ["2PA", "2PB", "3A", "3B", "3C", "3D", "3PA", "3PB", "3PC", "4A", "4B", "4C", "4D", "4PA", "4PB"],
+            attivita: [
+                { id: "4PA-2025-09-15", classe: "4PA", giorno: 15, giornoSettimana: "L", attivita: "4PA", mese: "SETTEMBRE 2025", data: "2025-09-15", dataString: "15/09/2025" },
+                { id: "4PA-2025-09-16", classe: "4PA", giorno: 16, giornoSettimana: "M", attivita: "4PA", mese: "SETTEMBRE 2025", data: "2025-09-16", dataString: "16/09/2025" },
+                { id: "4PA-2025-09-17", classe: "4PA", giorno: 17, giornoSettimana: "M", attivita: "4PA", mese: "SETTEMBRE 2025", data: "2025-09-17", dataString: "17/09/2025" },
+                { id: "4PA-2025-09-18", classe: "4PA", giorno: 18, giornoSettimana: "G", attivita: "4PA", mese: "SETTEMBRE 2025", data: "2025-09-18", dataString: "18/09/2025" },
+                { id: "4PA-2025-09-19", classe: "4PA", giorno: 19, giornoSettimana: "V", attivita: "4PA", mese: "SETTEMBRE 2025", data: "2025-09-19", dataString: "19/09/2025" },
+                { id: "4PB-2025-09-22", classe: "4PB", giorno: 22, giornoSettimana: "L", attivita: "4PB", mese: "SETTEMBRE 2025", data: "2025-09-22", dataString: "22/09/2025" },
+                { id: "4PB-2025-09-23", classe: "4PB", giorno: 23, giornoSettimana: "M", attivita: "4PB", mese: "SETTEMBRE 2025", data: "2025-09-23", dataString: "23/09/2025" },
+                { id: "4PB-2025-09-24", classe: "4PB", giorno: 24, giornoSettimana: "M", attivita: "4PB", mese: "SETTEMBRE 2025", data: "2025-09-24", dataString: "24/09/2025" },
+                { id: "4PB-2025-09-25", classe: "4PB", giorno: 25, giornoSettimana: "G", attivita: "4PB", mese: "SETTEMBRE 2025", data: "2025-09-25", dataString: "25/09/2025" },
+                { id: "4PB-2025-09-26", classe: "4PB", giorno: 26, giornoSettimana: "V", attivita: "4PB", mese: "SETTEMBRE 2025", data: "2025-09-26", dataString: "26/09/2025" },
+                { id: "3PA-2025-09-29", classe: "3PA", giorno: 29, giornoSettimana: "L", attivita: "3PA", mese: "SETTEMBRE 2025", data: "2025-09-29", dataString: "29/09/2025" },
+                { id: "3PA-2025-09-30", classe: "3PA", giorno: 30, giornoSettimana: "M", attivita: "3PA", mese: "SETTEMBRE 2025", data: "2025-09-30", dataString: "30/09/2025" },
+                { id: "3PA-2025-10-01", classe: "3PA", giorno: 1, giornoSettimana: "M", attivita: "3PA", mese: "OTTOBRE 2025", data: "2025-10-01", dataString: "01/10/2025" },
+                { id: "3PA-2025-10-02", classe: "3PA", giorno: 2, giornoSettimana: "G", attivita: "3PA", mese: "OTTOBRE 2025", data: "2025-10-02", dataString: "02/10/2025" },
+                { id: "3PA-2025-10-03", classe: "3PA", giorno: 3, giornoSettimana: "V", attivita: "3PA", mese: "OTTOBRE 2025", data: "2025-10-03", dataString: "03/10/2025" },
+                { id: "3PB-2025-10-06", classe: "3PB", giorno: 6, giornoSettimana: "L", attivita: "3PB", mese: "OTTOBRE 2025", data: "2025-10-06", dataString: "06/10/2025" },
+                { id: "3PB-2025-10-07", classe: "3PB", giorno: 7, giornoSettimana: "M", attivita: "3PB", mese: "OTTOBRE 2025", data: "2025-10-07", dataString: "07/10/2025" },
+                { id: "3PB-2025-10-08", classe: "3PB", giorno: 8, giornoSettimana: "M", attivita: "3PB", mese: "OTTOBRE 2025", data: "2025-10-08", dataString: "08/10/2025" },
+                { id: "3PB-2025-10-09", classe: "3PB", giorno: 9, giornoSettimana: "G", attivita: "3PB", mese: "OTTOBRE 2025", data: "2025-10-09", dataString: "09/10/2025" },
+                { id: "3PB-2025-10-10", classe: "3PB", giorno: 10, giornoSettimana: "V", attivita: "3PB", mese: "OTTOBRE 2025", data: "2025-10-10", dataString: "10/10/2025" },
+                { id: "3PC-2025-10-13", classe: "3PC", giorno: 13, giornoSettimana: "L", attivita: "3PC", mese: "OTTOBRE 2025", data: "2025-10-13", dataString: "13/10/2025" },
+                { id: "3PC-2025-10-14", classe: "3PC", giorno: 14, giornoSettimana: "M", attivita: "3PC", mese: "OTTOBRE 2025", data: "2025-10-14", dataString: "14/10/2025" },
+                { id: "3PC-2025-10-15", classe: "3PC", giorno: 15, giornoSettimana: "M", attivita: "3PC", mese: "OTTOBRE 2025", data: "2025-10-15", dataString: "15/10/2025" },
+                { id: "3PC-2025-10-16", classe: "3PC", giorno: 16, giornoSettimana: "G", attivita: "3PC", mese: "OTTOBRE 2025", data: "2025-10-16", dataString: "16/10/2025" },
+                { id: "3PC-2025-10-17", classe: "3PC", giorno: 17, giornoSettimana: "V", attivita: "3PC", mese: "OTTOBRE 2025", data: "2025-10-17", dataString: "17/10/2025" },
+                { id: "4A-2025-10-20", classe: "4A", giorno: 20, giornoSettimana: "L", attivita: "4A", mese: "OTTOBRE 2025", data: "2025-10-20", dataString: "20/10/2025" },
+                { id: "4A-2025-10-21", classe: "4A", giorno: 21, giornoSettimana: "M", attivita: "4A", mese: "OTTOBRE 2025", data: "2025-10-21", dataString: "21/10/2025" },
+                { id: "4A-2025-10-22", classe: "4A", giorno: 22, giornoSettimana: "M", attivita: "4A", mese: "OTTOBRE 2025", data: "2025-10-22", dataString: "22/10/2025" },
+                { id: "4A-2025-10-23", classe: "4A", giorno: 23, giornoSettimana: "G", attivita: "4A", mese: "OTTOBRE 2025", data: "2025-10-23", dataString: "23/10/2025" },
+                { id: "4A-2025-10-24", classe: "4A", giorno: 24, giornoSettimana: "V", attivita: "4A", mese: "OTTOBRE 2025", data: "2025-10-24", dataString: "24/10/2025" },
+                { id: "4B-2025-10-27", classe: "4B", giorno: 27, giornoSettimana: "L", attivita: "4B", mese: "OTTOBRE 2025", data: "2025-10-27", dataString: "27/10/2025" },
+                { id: "4B-2025-10-28", classe: "4B", giorno: 28, giornoSettimana: "M", attivita: "4B", mese: "OTTOBRE 2025", data: "2025-10-28", dataString: "28/10/2025" },
+                { id: "4B-2025-10-29", classe: "4B", giorno: 29, giornoSettimana: "M", attivita: "4B", mese: "OTTOBRE 2025", data: "2025-10-29", dataString: "29/10/2025" },
+                { id: "4B-2025-10-30", classe: "4B", giorno: 30, giornoSettimana: "G", attivita: "4B", mese: "OTTOBRE 2025", data: "2025-10-30", dataString: "30/10/2025" },
+                { id: "4C-2025-11-03", classe: "4C", giorno: 3, giornoSettimana: "L", attivita: "4C", mese: "NOVEMBRE 2025", data: "2025-11-03", dataString: "03/11/2025" },
+                { id: "4C-2025-11-04", classe: "4C", giorno: 4, giornoSettimana: "M", attivita: "4C", mese: "NOVEMBRE 2025", data: "2025-11-04", dataString: "04/11/2025" },
+                { id: "4C-2025-11-05", classe: "4C", giorno: 5, giornoSettimana: "M", attivita: "4C", mese: "NOVEMBRE 2025", data: "2025-11-05", dataString: "05/11/2025" },
+                { id: "4C-2025-11-06", classe: "4C", giorno: 6, giornoSettimana: "G", attivita: "4C", mese: "NOVEMBRE 2025", data: "2025-11-06", dataString: "06/11/2025" },
+                { id: "4C-2025-11-07", classe: "4C", giorno: 7, giornoSettimana: "V", attivita: "4C", mese: "NOVEMBRE 2025", data: "2025-11-07", dataString: "07/11/2025" },
+                { id: "4D-2025-11-10", classe: "4D", giorno: 10, giornoSettimana: "L", attivita: "4D", mese: "NOVEMBRE 2025", data: "2025-11-10", dataString: "10/11/2025" },
+                { id: "4D-2025-11-11", classe: "4D", giorno: 11, giornoSettimana: "M", attivita: "4D", mese: "NOVEMBRE 2025", data: "2025-11-11", dataString: "11/11/2025" },
+                { id: "4D-2025-11-12", classe: "4D", giorno: 12, giornoSettimana: "M", attivita: "4D", mese: "NOVEMBRE 2025", data: "2025-11-12", dataString: "12/11/2025" },
+                { id: "4D-2025-11-13", classe: "4D", giorno: 13, giornoSettimana: "G", attivita: "4D", mese: "NOVEMBRE 2025", data: "2025-11-13", dataString: "13/11/2025" },
+                { id: "4D-2025-11-14", classe: "4D", giorno: 14, giornoSettimana: "V", attivita: "4D", mese: "NOVEMBRE 2025", data: "2025-11-14", dataString: "14/11/2025" },
+                { id: "4PA-2025-11-17", classe: "4PA", giorno: 17, giornoSettimana: "L", attivita: "4PA", mese: "NOVEMBRE 2025", data: "2025-11-17", dataString: "17/11/2025" },
+                { id: "4PA-2025-11-18", classe: "4PA", giorno: 18, giornoSettimana: "M", attivita: "4PA", mese: "NOVEMBRE 2025", data: "2025-11-18", dataString: "18/11/2025" },
+                { id: "4PA-2025-11-19", classe: "4PA", giorno: 19, giornoSettimana: "M", attivita: "4PA", mese: "NOVEMBRE 2025", data: "2025-11-19", dataString: "19/11/2025" },
+                { id: "4PA-2025-11-20", classe: "4PA", giorno: 20, giornoSettimana: "G", attivita: "4PA", mese: "NOVEMBRE 2025", data: "2025-11-20", dataString: "20/11/2025" },
+                { id: "4PA-2025-11-21", classe: "4PA", giorno: 21, giornoSettimana: "V", attivita: "4PA", mese: "NOVEMBRE 2025", data: "2025-11-21", dataString: "21/11/2025" },
+                { id: "4PB-2025-11-24", classe: "4PB", giorno: 24, giornoSettimana: "L", attivita: "4PB", mese: "NOVEMBRE 2025", data: "2025-11-24", dataString: "24/11/2025" },
+                { id: "4PB-2025-11-25", classe: "4PB", giorno: 25, giornoSettimana: "M", attivita: "4PB", mese: "NOVEMBRE 2025", data: "2025-11-25", dataString: "25/11/2025" },
+                { id: "4PB-2025-11-26", classe: "4PB", giorno: 26, giornoSettimana: "M", attivita: "4PB", mese: "NOVEMBRE 2025", data: "2025-11-26", dataString: "26/11/2025" },
+                { id: "4PB-2025-11-27", classe: "4PB", giorno: 27, giornoSettimana: "G", attivita: "4PB", mese: "NOVEMBRE 2025", data: "2025-11-27", dataString: "27/11/2025" },
+                { id: "4PB-2025-11-28", classe: "4PB", giorno: 28, giornoSettimana: "V", attivita: "4PB", mese: "NOVEMBRE 2025", data: "2025-11-28", dataString: "28/11/2025" },
+                { id: "3PA-2025-12-01", classe: "3PA", giorno: 1, giornoSettimana: "L", attivita: "3PA", mese: "DICEMBRE 2025", data: "2025-12-01", dataString: "01/12/2025" },
+                { id: "3PA-2025-12-02", classe: "3PA", giorno: 2, giornoSettimana: "M", attivita: "3PA", mese: "DICEMBRE 2025", data: "2025-12-02", dataString: "02/12/2025" },
+                { id: "3PA-2025-12-03", classe: "3PA", giorno: 3, giornoSettimana: "M", attivita: "3PA", mese: "DICEMBRE 2025", data: "2025-12-03", dataString: "03/12/2025" },
+                { id: "3PA-2025-12-04", classe: "3PA", giorno: 4, giornoSettimana: "G", attivita: "3PA", mese: "DICEMBRE 2025", data: "2025-12-04", dataString: "04/12/2025" },
+                { id: "3PA-2025-12-05", classe: "3PA", giorno: 5, giornoSettimana: "V", attivita: "3PA", mese: "DICEMBRE 2025", data: "2025-12-05", dataString: "05/12/2025" },
+                { id: "3PB-2025-12-09", classe: "3PB", giorno: 9, giornoSettimana: "M", attivita: "3PB", mese: "DICEMBRE 2025", data: "2025-12-09", dataString: "09/12/2025" },
+                { id: "3PB-2025-12-10", classe: "3PB", giorno: 10, giornoSettimana: "M", attivita: "3PB", mese: "DICEMBRE 2025", data: "2025-12-10", dataString: "10/12/2025" },
+                { id: "3PB-2025-12-11", classe: "3PB", giorno: 11, giornoSettimana: "G", attivita: "3PB", mese: "DICEMBRE 2025", data: "2025-12-11", dataString: "11/12/2025" },
+                { id: "3PB-2025-12-12", classe: "3PB", giorno: 12, giornoSettimana: "V", attivita: "3PB", mese: "DICEMBRE 2025", data: "2025-12-12", dataString: "12/12/2025" },
+                { id: "3PC-2025-12-15", classe: "3PC", giorno: 15, giornoSettimana: "L", attivita: "3PC", mese: "DICEMBRE 2025", data: "2025-12-15", dataString: "15/12/2025" },
+                { id: "3PC-2025-12-16", classe: "3PC", giorno: 16, giornoSettimana: "M", attivita: "3PC", mese: "DICEMBRE 2025", data: "2025-12-16", dataString: "16/12/2025" },
+                { id: "3PC-2025-12-17", classe: "3PC", giorno: 17, giornoSettimana: "M", attivita: "3PC", mese: "DICEMBRE 2025", data: "2025-12-17", dataString: "17/12/2025" },
+                { id: "3PC-2025-12-18", classe: "3PC", giorno: 18, giornoSettimana: "G", attivita: "3PC", mese: "DICEMBRE 2025", data: "2025-12-18", dataString: "18/12/2025" },
+                { id: "3PC-2025-12-19", classe: "3PC", giorno: 19, giornoSettimana: "V", attivita: "3PC", mese: "DICEMBRE 2025", data: "2025-12-19", dataString: "19/12/2025" },
+                { id: "2PA-2026-01-19", classe: "2PA", giorno: 19, giornoSettimana: "L", attivita: "2PA", mese: "GENNAIO 2026", data: "2026-01-19", dataString: "19/01/2026" },
+                { id: "2PA-2026-01-20", classe: "2PA", giorno: 20, giornoSettimana: "M", attivita: "2PA", mese: "GENNAIO 2026", data: "2026-01-20", dataString: "20/01/2026" },
+                { id: "2PA-2026-01-21", classe: "2PA", giorno: 21, giornoSettimana: "M", attivita: "2PA", mese: "GENNAIO 2026", data: "2026-01-21", dataString: "21/01/2026" },
+                { id: "2PA-2026-01-22", classe: "2PA", giorno: 22, giornoSettimana: "G", attivita: "2PA", mese: "GENNAIO 2026", data: "2026-01-22", dataString: "22/01/2026" },
+                { id: "2PA-2026-01-23", classe: "2PA", giorno: 23, giornoSettimana: "V", attivita: "2PA", mese: "GENNAIO 2026", data: "2026-01-23", dataString: "23/01/2026" },
+                { id: "2PB-2026-01-26", classe: "2PB", giorno: 26, giornoSettimana: "L", attivita: "2PB", mese: "GENNAIO 2026", data: "2026-01-26", dataString: "26/01/2026" },
+                { id: "2PB-2026-01-27", classe: "2PB", giorno: 27, giornoSettimana: "M", attivita: "2PB", mese: "GENNAIO 2026", data: "2026-01-27", dataString: "27/01/2026" },
+                { id: "2PB-2026-01-28", classe: "2PB", giorno: 28, giornoSettimana: "M", attivita: "2PB", mese: "GENNAIO 2026", data: "2026-01-28", dataString: "28/01/2026" },
+                { id: "2PB-2026-01-29", classe: "2PB", giorno: 29, giornoSettimana: "G", attivita: "2PB", mese: "GENNAIO 2026", data: "2026-01-29", dataString: "29/01/2026" },
+                { id: "2PB-2026-01-30", classe: "2PB", giorno: 30, giornoSettimana: "V", attivita: "2PB", mese: "GENNAIO 2026", data: "2026-01-30", dataString: "30/01/2026" },
+                { id: "3A-2026-02-02", classe: "3A", giorno: 2, giornoSettimana: "L", attivita: "3A", mese: "FEBBRAIO 2026", data: "2026-02-02", dataString: "02/02/2026" },
+                { id: "3A-2026-02-03", classe: "3A", giorno: 3, giornoSettimana: "M", attivita: "3A", mese: "FEBBRAIO 2026", data: "2026-02-03", dataString: "03/02/2026" },
+                { id: "3A-2026-02-04", classe: "3A", giorno: 4, giornoSettimana: "M", attivita: "3A", mese: "FEBBRAIO 2026", data: "2026-02-04", dataString: "04/02/2026" },
+                { id: "3A-2026-02-05", classe: "3A", giorno: 5, giornoSettimana: "G", attivita: "3A", mese: "FEBBRAIO 2026", data: "2026-02-05", dataString: "05/02/2026" },
+                { id: "3A-2026-02-06", classe: "3A", giorno: 6, giornoSettimana: "V", attivita: "3A", mese: "FEBBRAIO 2026", data: "2026-02-06", dataString: "06/02/2026" },
+                { id: "3B-2026-02-09", classe: "3B", giorno: 9, giornoSettimana: "L", attivita: "3B", mese: "FEBBRAIO 2026", data: "2026-02-09", dataString: "09/02/2026" },
+                { id: "3B-2026-02-10", classe: "3B", giorno: 10, giornoSettimana: "M", attivita: "3B", mese: "FEBBRAIO 2026", data: "2026-02-10", dataString: "10/02/2026" },
+                { id: "3B-2026-02-11", classe: "3B", giorno: 11, giornoSettimana: "M", attivita: "3B", mese: "FEBBRAIO 2026", data: "2026-02-11", dataString: "11/02/2026" },
+                { id: "3B-2026-02-12", classe: "3B", giorno: 12, giornoSettimana: "G", attivita: "3B", mese: "FEBBRAIO 2026", data: "2026-02-12", dataString: "12/02/2026" },
+                { id: "3B-2026-02-13", classe: "3B", giorno: 13, giornoSettimana: "V", attivita: "3B", mese: "FEBBRAIO 2026", data: "2026-02-13", dataString: "13/02/2026" },
+                { id: "3C-2026-02-16", classe: "3C", giorno: 16, giornoSettimana: "L", attivita: "3C", mese: "FEBBRAIO 2026", data: "2026-02-16", dataString: "16/02/2026" },
+                { id: "3C-2026-02-17", classe: "3C", giorno: 17, giornoSettimana: "M", attivita: "3C", mese: "FEBBRAIO 2026", data: "2026-02-17", dataString: "17/02/2026" },
+                { id: "3C-2026-02-18", classe: "3C", giorno: 18, giornoSettimana: "M", attivita: "3C", mese: "FEBBRAIO 2026", data: "2026-02-18", dataString: "18/02/2026" },
+                { id: "3C-2026-02-19", classe: "3C", giorno: 19, giornoSettimana: "G", attivita: "3C", mese: "FEBBRAIO 2026", data: "2026-02-19", dataString: "19/02/2026" },
+                { id: "3D-2026-02-23", classe: "3D", giorno: 23, giornoSettimana: "L", attivita: "3D", mese: "FEBBRAIO 2026", data: "2026-02-23", dataString: "23/02/2026" },
+                { id: "3D-2026-02-24", classe: "3D", giorno: 24, giornoSettimana: "M", attivita: "3D", mese: "FEBBRAIO 2026", data: "2026-02-24", dataString: "24/02/2026" },
+                { id: "3D-2026-02-25", classe: "3D", giorno: 25, giornoSettimana: "M", attivita: "3D", mese: "FEBBRAIO 2026", data: "2026-02-25", dataString: "25/02/2026" },
+                { id: "3D-2026-02-26", classe: "3D", giorno: 26, giornoSettimana: "G", attivita: "3D", mese: "FEBBRAIO 2026", data: "2026-02-26", dataString: "26/02/2026" },
+                { id: "3D-2026-02-27", classe: "3D", giorno: 27, giornoSettimana: "V", attivita: "3D", mese: "FEBBRAIO 2026", data: "2026-02-27", dataString: "27/02/2026" },
+                { id: "4PA-2026-03-02", classe: "4PA", giorno: 2, giornoSettimana: "L", attivita: "4PA", mese: "MARZO 2026", data: "2026-03-02", dataString: "02/03/2026" },
+                { id: "4PA-2026-03-03", classe: "4PA", giorno: 3, giornoSettimana: "M", attivita: "4PA", mese: "MARZO 2026", data: "2026-03-03", dataString: "03/03/2026" },
+                { id: "4PA-2026-03-04", classe: "4PA", giorno: 4, giornoSettimana: "M", attivita: "4PA", mese: "MARZO 2026", data: "2026-03-04", dataString: "04/03/2026" },
+                { id: "4PA-2026-03-05", classe: "4PA", giorno: 5, giornoSettimana: "G", attivita: "4PA", mese: "MARZO 2026", data: "2026-03-05", dataString: "05/03/2026" },
+                { id: "4PA-2026-03-06", classe: "4PA", giorno: 6, giornoSettimana: "V", attivita: "4PA", mese: "MARZO 2026", data: "2026-03-06", dataString: "06/03/2026" },
+                { id: "4PB-2026-03-09", classe: "4PB", giorno: 9, giornoSettimana: "L", attivita: "4PB", mese: "MARZO 2026", data: "2026-03-09", dataString: "09/03/2026" },
+                { id: "4PB-2026-03-10", classe: "4PB", giorno: 10, giornoSettimana: "M", attivita: "4PB", mese: "MARZO 2026", data: "2026-03-10", dataString: "10/03/2026" },
+                { id: "4PB-2026-03-11", classe: "4PB", giorno: 11, giornoSettimana: "M", attivita: "4PB", mese: "MARZO 2026", data: "2026-03-11", dataString: "11/03/2026" },
+                { id: "4PB-2026-03-12", classe: "4PB", giorno: 12, giornoSettimana: "G", attivita: "4PB", mese: "MARZO 2026", data: "2026-03-12", dataString: "12/03/2026" },
+                { id: "4PB-2026-03-13", classe: "4PB", giorno: 13, giornoSettimana: "V", attivita: "4PB", mese: "MARZO 2026", data: "2026-03-13", dataString: "13/03/2026" },
+                { id: "3PA-2026-03-16", classe: "3PA", giorno: 16, giornoSettimana: "L", attivita: "3PA", mese: "MARZO 2026", data: "2026-03-16", dataString: "16/03/2026" },
+                { id: "3PA-2026-03-17", classe: "3PA", giorno: 17, giornoSettimana: "M", attivita: "3PA", mese: "MARZO 2026", data: "2026-03-17", dataString: "17/03/2026" },
+                { id: "3PA-2026-03-18", classe: "3PA", giorno: 18, giornoSettimana: "M", attivita: "3PA", mese: "MARZO 2026", data: "2026-03-18", dataString: "18/03/2026" },
+                { id: "3PA-2026-03-19", classe: "3PA", giorno: 19, giornoSettimana: "G", attivita: "3PA", mese: "MARZO 2026", data: "2026-03-19", dataString: "19/03/2026" },
+                { id: "3PA-2026-03-20", classe: "3PA", giorno: 20, giornoSettimana: "V", attivita: "3PA", mese: "MARZO 2026", data: "2026-03-20", dataString: "20/03/2026" },
+                { id: "3PB-2026-03-23", classe: "3PB", giorno: 23, giornoSettimana: "L", attivita: "3PB", mese: "MARZO 2026", data: "2026-03-23", dataString: "23/03/2026" },
+                { id: "3PB-2026-03-24", classe: "3PB", giorno: 24, giornoSettimana: "M", attivita: "3PB", mese: "MARZO 2026", data: "2026-03-24", dataString: "24/03/2026" },
+                { id: "3PB-2026-03-25", classe: "3PB", giorno: 25, giornoSettimana: "M", attivita: "3PB", mese: "MARZO 2026", data: "2026-03-25", dataString: "25/03/2026" },
+                { id: "3PB-2026-03-26", classe: "3PB", giorno: 26, giornoSettimana: "G", attivita: "3PB", mese: "MARZO 2026", data: "2026-03-26", dataString: "26/03/2026" },
+                { id: "3PB-2026-03-27", classe: "3PB", giorno: 27, giornoSettimana: "V", attivita: "3PB", mese: "MARZO 2026", data: "2026-03-27", dataString: "27/03/2026" },
+                { id: "3PC-2026-03-30", classe: "3PC", giorno: 30, giornoSettimana: "L", attivita: "3PC", mese: "MARZO 2026", data: "2026-03-30", dataString: "30/03/2026" },
+                { id: "3PC-2026-03-31", classe: "3PC", giorno: 31, giornoSettimana: "M", attivita: "3PC", mese: "MARZO 2026", data: "2026-03-31", dataString: "31/03/2026" },
+                { id: "3PC-2026-04-01", classe: "3PC", giorno: 1, giornoSettimana: "M", attivita: "3PC", mese: "APRILE 2026", data: "2026-04-01", dataString: "01/04/2026" },
+                { id: "3PC-2026-04-08", classe: "3PC", giorno: 8, giornoSettimana: "M", attivita: "3PC", mese: "APRILE 2026", data: "2026-04-08", dataString: "08/04/2026" },
+                { id: "3PC-2026-04-09", classe: "3PC", giorno: 9, giornoSettimana: "G", attivita: "3PC", mese: "APRILE 2026", data: "2026-04-09", dataString: "09/04/2026" },
+                { id: "3PC-2026-04-10", classe: "3PC", giorno: 10, giornoSettimana: "V", attivita: "3PC", mese: "APRILE 2026", data: "2026-04-10", dataString: "10/04/2026" },
+                { id: "3A-2026-04-13", classe: "3A", giorno: 13, giornoSettimana: "L", attivita: "3A", mese: "APRILE 2026", data: "2026-04-13", dataString: "13/04/2026" },
+                { id: "3A-2026-04-14", classe: "3A", giorno: 14, giornoSettimana: "M", attivita: "3A", mese: "APRILE 2026", data: "2026-04-14", dataString: "14/04/2026" },
+                { id: "3A-2026-04-15", classe: "3A", giorno: 15, giornoSettimana: "M", attivita: "3A", mese: "APRILE 2026", data: "2026-04-15", dataString: "15/04/2026" },
+                { id: "3A-2026-04-16", classe: "3A", giorno: 16, giornoSettimana: "G", attivita: "3A", mese: "APRILE 2026", data: "2026-04-16", dataString: "16/04/2026" },
+                { id: "3A-2026-04-17", classe: "3A", giorno: 17, giornoSettimana: "V", attivita: "3A", mese: "APRILE 2026", data: "2026-04-17", dataString: "17/04/2026" },
+                { id: "3B-2026-04-20", classe: "3B", giorno: 20, giornoSettimana: "L", attivita: "3B", mese: "APRILE 2026", data: "2026-04-20", dataString: "20/04/2026" },
+                { id: "3B-2026-04-21", classe: "3B", giorno: 21, giornoSettimana: "M", attivita: "3B", mese: "APRILE 2026", data: "2026-04-21", dataString: "21/04/2026" },
+                { id: "3B-2026-04-22", classe: "3B", giorno: 22, giornoSettimana: "M", attivita: "3B", mese: "APRILE 2026", data: "2026-04-22", dataString: "22/04/2026" },
+                { id: "3B-2026-04-23", classe: "3B", giorno: 23, giornoSettimana: "G", attivita: "3B", mese: "APRILE 2026", data: "2026-04-23", dataString: "23/04/2026" },
+                { id: "3B-2026-04-24", classe: "3B", giorno: 24, giornoSettimana: "V", attivita: "3B", mese: "APRILE 2026", data: "2026-04-24", dataString: "24/04/2026" },
+                { id: "3C-2026-04-27", classe: "3C", giorno: 27, giornoSettimana: "L", attivita: "3C", mese: "APRILE 2026", data: "2026-04-27", dataString: "27/04/2026" },
+                { id: "3C-2026-04-28", classe: "3C", giorno: 28, giornoSettimana: "M", attivita: "3C", mese: "APRILE 2026", data: "2026-04-28", dataString: "28/04/2026" },
+                { id: "3C-2026-04-29", classe: "3C", giorno: 29, giornoSettimana: "M", attivita: "3C", mese: "APRILE 2026", data: "2026-04-29", dataString: "29/04/2026" },
+                { id: "3C-2026-04-30", classe: "3C", giorno: 30, giornoSettimana: "G", attivita: "3C", mese: "APRILE 2026", data: "2026-04-30", dataString: "30/04/2026" },
+                { id: "3D-2026-05-04", classe: "3D", giorno: 4, giornoSettimana: "L", attivita: "3D", mese: "MAGGIO 2026", data: "2026-05-04", dataString: "04/05/2026" },
+                { id: "3D-2026-05-05", classe: "3D", giorno: 5, giornoSettimana: "M", attivita: "3D", mese: "MAGGIO 2026", data: "2026-05-05", dataString: "05/05/2026" },
+                { id: "3D-2026-05-06", classe: "3D", giorno: 6, giornoSettimana: "M", attivita: "3D", mese: "MAGGIO 2026", data: "2026-05-06", dataString: "06/05/2026" },
+                { id: "3D-2026-05-07", classe: "3D", giorno: 7, giornoSettimana: "G", attivita: "3D", mese: "MAGGIO 2026", data: "2026-05-07", dataString: "07/05/2026" },
+                { id: "2PA-2026-05-11", classe: "2PA", giorno: 11, giornoSettimana: "L", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-11", dataString: "11/05/2026" },
+                { id: "2PA-2026-05-12", classe: "2PA", giorno: 12, giornoSettimana: "M", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-12", dataString: "12/05/2026" },
+                { id: "2PA-2026-05-13", classe: "2PA", giorno: 13, giornoSettimana: "M", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-13", dataString: "13/05/2026" },
+                { id: "2PA-2026-05-14", classe: "2PA", giorno: 14, giornoSettimana: "G", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-14", dataString: "14/05/2026" },
+                { id: "2PA-2026-05-15", classe: "2PA", giorno: 15, giornoSettimana: "V", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-15", dataString: "15/05/2026" },
+                { id: "2PB-2026-05-18", classe: "2PB", giorno: 18, giornoSettimana: "L", attivita: "2PB", mese: "MAGGIO 2026", data: "2026-05-18", dataString: "18/05/2026" },
+                { id: "2PB-2026-05-19", classe: "2PB", giorno: 19, giornoSettimana: "M", attivita: "2PB", mese: "MAGGIO 2026", data: "2026-05-19", dataString: "19/05/2026" },
+                { id: "2PB-2026-05-20", classe: "2PB", giorno: 20, giornoSettimana: "M", attivita: "2PB", mese: "MAGGIO 2026", data: "2026-05-20", dataString: "20/05/2026" },
+                { id: "2PB-2026-05-21", classe: "2PB", giorno: 21, giornoSettimana: "G", attivita: "2PB", mese: "MAGGIO 2026", data: "2026-05-21", dataString: "21/05/2026" },
+                { id: "2PB-2026-05-22", classe: "2PB", giorno: 22, giornoSettimana: "V", attivita: "2PB", mese: "MAGGIO 2026", data: "2026-05-22", dataString: "22/05/2026" },
+                { id: "2PA-2026-05-25", classe: "2PA", giorno: 25, giornoSettimana: "L", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-25", dataString: "25/05/2026" },
+                { id: "2PA-2026-05-26", classe: "2PA", giorno: 26, giornoSettimana: "M", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-26", dataString: "26/05/2026" },
+                { id: "2PA-2026-05-27", classe: "2PA", giorno: 27, giornoSettimana: "M", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-27", dataString: "27/05/2026" },
+                { id: "2PA-2026-05-28", classe: "2PA", giorno: 28, giornoSettimana: "G", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-28", dataString: "28/05/2026" },
+                { id: "2PA-2026-05-29", classe: "2PA", giorno: 29, giornoSettimana: "V", attivita: "2PA", mese: "MAGGIO 2026", data: "2026-05-29", dataString: "29/05/2026" },
+                { id: "2PB-2026-06-03", classe: "2PB", giorno: 3, giornoSettimana: "M", attivita: "2PB", mese: "GIUGNO 2026", data: "2026-06-03", dataString: "03/06/2026" },
+                { id: "2PB-2026-06-04", classe: "2PB", giorno: 4, giornoSettimana: "G", attivita: "2PB", mese: "GIUGNO 2026", data: "2026-06-04", dataString: "04/06/2026" },
+                { id: "2PB-2026-06-05", classe: "2PB", giorno: 5, giornoSettimana: "V", attivita: "2PB", mese: "GIUGNO 2026", data: "2026-06-05", dataString: "05/06/2026" }
+            ]
+        };
+
+        // Stato dell'applicazione
+        let state = {
+            classiSelezionate: JSON.parse(localStorage.getItem('pcto-classi-selezionate') || '[]'),
+            notificheAbilitate: false,
+            tipoNotifica: 'giorno_prima', // 'giorno_prima' o 'stesso_giorno'
+            notificheInviate: new Set(),
+            vistaCorrente: 'selezione'
+        };
+
+        // PWA Installation
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            document.getElementById('installButton').classList.add('show');
+        });
+
+        document.getElementById('installButton').addEventListener('click', () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then((choiceResult) => {
+                    if (choiceResult.outcome === 'accepted') {
+                        showToast('App installata con successo! 🎉');
+                    }
+                    deferredPrompt = null;
+                    document.getElementById('installButton').classList.remove('show');
+                });
+            }
+        });
+
+        // Inizializzazione app
+        document.addEventListener('DOMContentLoaded', () => {
+            initApp();
+        });
+
+        function initApp() {
+            // Carica lo stato
+            if (state.classiSelezionate.length > 0) {
+                updateStatistiche();
+            }
+            
+            // Carica notifiche inviate salvate
+            const notificheSalvate = localStorage.getItem('pcto-notifiche-inviate');
+            if (notificheSalvate) {
+                state.notificheInviate = new Set(JSON.parse(notificheSalvate));
+            }
+            
+            // Richiedi permessi notifiche
+            if ('Notification' in window) {
+                if (Notification.permission === 'granted') {
+                    state.notificheAbilitate = true;
+                    updateNotificheStatus();
+                    startNotificationCheck();
+                }
+            }
+
+            // Inizializza le viste
+            initClassiView();
+            updateStatistiche();
+            showView('selezione');
+        }
+
+        function initClassiView() {
+            const container = document.getElementById('classiContainer');
+            container.innerHTML = '';
+
+            pctoData.classi.forEach((classe, index) => {
+                const numeroAttivita = pctoData.attivita.filter(att => att.classe === classe).length;
+                const isSelezionata = state.classiSelezionate.includes(classe);
+                
+                const classeEl = document.createElement('div');
+                classeEl.className = `modern-card p-4 rounded-xl cursor-pointer transition-all duration-300 hover-scale hover-glow ${
+                    isSelezionata 
+                        ? 'bg-gradient-primary text-white shadow-xl transform scale-105 glow' 
+                        : 'bg-white hover:shadow-lg'
+                }`;
+                classeEl.onclick = () => toggleClasse(classe);
+                
+                // Aggiungiamo un delay per l'animazione di ingresso
+                classeEl.style.animationDelay = `${index * 0.1}s`;
+                classeEl.classList.add('fade-in');
+                
+                const emojiClasse = ['📘', '📗', '📙', '📕', '📔'][index % 5]; // Emoji diverse per varietà
+                
+                classeEl.innerHTML = `
+                    <div class="text-center">
+                        <div class="text-4xl mb-3 ${isSelezionata ? 'bounce' : 'float'}">${emojiClasse}</div>
+                        <h3 class="text-xl font-bold mb-2 ${isSelezionata ? 'text-white' : 'text-gray-800'}">${classe}</h3>
+                        <p class="text-sm ${isSelezionata ? 'text-white/80' : 'text-gray-600'} mb-2">
+                            ${numeroAttivita} attività PCTO
+                        </p>
+                        ${isSelezionata ? '<div class="text-3xl">✨</div>' : '<div class="text-2xl opacity-50">➕</div>'}
+                    </div>
+                `;
+                
+                container.appendChild(classeEl);
+            });
+
+            updateClassiSelezionateInfo();
+        }
+
+        function toggleClasse(classe) {
+            if (state.classiSelezionate.includes(classe)) {
+                state.classiSelezionate = state.classiSelezionate.filter(c => c !== classe);
+                showToast(`Classe ${classe} rimossa`, 'warning');
+            } else {
+                state.classiSelezionate.push(classe);
+                showToast(`Classe ${classe} aggiunta`, 'success');
+            }
+            
+            // Salva lo stato
+            localStorage.setItem('pcto-classi-selezionate', JSON.stringify(state.classiSelezionate));
+            
+            // Aggiorna l'interfaccia
+            initClassiView();
+            updateStatistiche();
+            updateCalendarioView();
+        }
+
+        function updateClassiSelezionateInfo() {
+            const container = document.getElementById('classiSelezionateInfo');
+            const list = document.getElementById('classiSelezionateList');
+            
+            if (state.classiSelezionate.length === 0) {
+                container.classList.add('hidden');
+                return;
+            }
+            
+            container.classList.remove('hidden');
+            container.classList.add('fade-in');
+            list.innerHTML = '';
+            
+            state.classiSelezionate.forEach((classe, index) => {
+                const span = document.createElement('span');
+                span.className = 'px-4 py-2 bg-gradient-primary text-white rounded-full font-bold flex items-center hover-scale transition-all duration-300 shadow-lg';
+                span.style.animationDelay = `${index * 0.1}s`;
+                span.classList.add('fade-in');
+                span.innerHTML = `
+                    <span class="mr-2">🎯</span>
+                    ${classe}
+                    <button onclick="toggleClasse('${classe}')" class="ml-3 text-white/80 hover:text-white hover:scale-110 transition-all duration-200 text-lg">✕</button>
+                `;
+                list.appendChild(span);
+            });
+        }
+
+        function updateStatistiche() {
+            const attivitaFiltrate = getAttivitaFiltrate();
+            
+            document.getElementById('classiSelezionateCount').textContent = state.classiSelezionate.length;
+            document.getElementById('attivitaMonitorateCount').textContent = attivitaFiltrate.length;
+            document.getElementById('classiMonitorate').textContent = state.classiSelezionate.length;
+            document.getElementById('totalAttivita').textContent = pctoData.attivita.length;
+        }
+
+        function showView(vista) {
+            state.vistaCorrente = vista;
+            
+            // Nasconde tutte le sezioni
+            document.querySelectorAll('.view-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Mostra la sezione selezionata con animazione
+            const targetSection = document.getElementById(`view-${vista}`);
+            targetSection.classList.remove('hidden');
+            targetSection.classList.add('fade-in');
+            
+            // Aggiorna i pulsanti di navigazione con stile moderno
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn nav-btn-modern px-6 py-3 font-bold transition-all duration-300 text-gray-700 hover:text-white hover:bg-gradient-primary';
+            });
+            
+            const activeBtn = document.getElementById(`nav-${vista}`);
+            activeBtn.className = 'nav-btn nav-btn-modern active px-6 py-3 font-bold transition-all duration-300';
+            
+            // Aggiorna il contenuto se necessario
+            if (vista === 'calendario') {
+                updateCalendarioView();
+            }
+            
+            // Mostra un messaggio carino
+            const messages = {
+                'selezione': '🎯 Scegli le tue classi preferite!',
+                'calendario': '📅 Scopri il calendario magico!',
+                'impostazioni': '⚙️ Personalizza le tue notifiche!'
+            };
+            
+            if (messages[vista]) {
+                showToast(messages[vista], 'info');
+            }
+        }
+
+        function getAttivitaFiltrate() {
+            return pctoData.attivita.filter(att => att && att.classe && state.classiSelezionate.includes(att.classe)).sort((a, b) => new Date(a.data) - new Date(b.data));
+        }
+
+        function getAttivitaProssime() {
+            const oggi = new Date();
+            return getAttivitaFiltrate().filter(att => new Date(att.data) >= oggi).slice(0, 5);
+        }
+
+        function updateCalendarioView() {
+            // Prossime attività
+            const prossimiContainer = document.getElementById('prossimiAttivitaContainer');
+            const prossimi = getAttivitaProssime();
+            
+            if (state.classiSelezionate.length === 0) {
+                prossimiContainer.innerHTML = '<div class="text-center py-8"><div class="text-6xl mb-4 float">🎭</div><p class="text-gray-600 text-lg">Seleziona almeno una classe per vedere le attività !</p></div>';
+            } else if (prossimi.length === 0) {
+                prossimiContainer.innerHTML = '<p class="text-gray-600">Nessuna attività prossima per le classi selezionate.</p>';
+            } else {
+                prossimiContainer.innerHTML = '<div class="space-y-3">' + 
+                    prossimi.map(att => createAttivitaCard(att)).join('') + 
+                '</div>';
+            }
+
+            // Calendario completo
+            const calendarioContainer = document.getElementById('calendarioCompletoContainer');
+            const tutte = getAttivitaFiltrate();
+            
+            if (state.classiSelezionate.length === 0) {
+                calendarioContainer.innerHTML = '<div class="text-center py-8"><div class="text-6xl mb-4 glow">✨</div><p class="text-gray-600 text-lg">Seleziona delle classi per vedere il calendario completo!</p></div>';
+            } else {
+                calendarioContainer.innerHTML = '<div class="grid gap-3">' + 
+                    tutte.map(att => createAttivitaCard(att)).join('') + 
+                '</div>';
+            }
+        }
+
+        function createAttivitaCard(attivita) {
+            const oggi = new Date();
+            const attivitaData = new Date(attivita.data);
+            const isOggi = attivitaData.toDateString() === oggi.toDateString();
+            const isProssima = attivitaData > oggi && attivitaData <= new Date(oggi.getTime() + 7 * 24 * 60 * 60 * 1000);
+            
+            let cardClass, emojiStatus, pulseClass;
+            
+            if (isOggi) {
+                cardClass = 'activity-card modern-card border-l-4 border-l-red-500 bg-gradient-secondary text-gray-800';
+                emojiStatus = '🔥';
+                pulseClass = 'pulse-notification';
+            } else if (isProssima) {
+                cardClass = 'activity-card modern-card border-l-4 border-l-yellow-500 bg-gradient-warning text-gray-800';
+                emojiStatus = '⚡';
+                pulseClass = '';
+            } else {
+                cardClass = 'activity-card modern-card border-l-4 border-l-blue-500 bg-gradient-info text-gray-800';
+                emojiStatus = '📚';
+                pulseClass = '';
+            }
+            
+            return `
+                <div class="${cardClass} p-5 rounded-xl shadow-lg hover-glow transition-all duration-300 ${pulseClass}">
+                    <div class="flex justify-between items-start">
+                        <div class="flex items-center gap-3">
+                            <div class="text-3xl ${isOggi ? 'bounce' : 'float'}">${emojiStatus}</div>
+                            <div>
+                                <h4 class="text-xl font-bold mb-1">${attivita.classe || "Classe"}</h4>
+                                <p class="text-sm opacity-80">${attivita.attivita || attivita.classe || ""}</p>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-bold text-lg">${attivita.dataString || ""}</p>
+                            <p class="text-sm opacity-80">${attivita.giornoSettimana || ""}</p>
+                        </div>
+                    </div>
+                    ${isOggi ? `
+                        <div class="mt-4 flex items-center justify-center">
+                            <div class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                                <span class="font-bold text-sm">🚨 OGGI! Non perdertelo! 🚨</span>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Gestione notifiche
+        document.getElementById('enableNotificationsBtn').addEventListener('click', () => {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    state.notificheAbilitate = permission === 'granted';
+                    updateNotificheStatus();
+                    if (state.notificheAbilitate) {
+                        showToast('Notifiche abilitate! 🔔', 'success');
+                        startNotificationCheck();
+                    } else {
+                        showToast('Notifiche rifiutate', 'warning');
+                    }
+                });
+            } else {
+                showToast('Il browser non supporta le notifiche', 'warning');
+            }
+        });
+
+        function updateNotificheStatus() {
+            const statusEl = document.getElementById('notificheStatus');
+            const detailEl = document.getElementById('notificheStatusDetail');
+            const buttonEl = document.getElementById('enableNotificationsBtn');
+            
+            if (state.notificheAbilitate) {
+                statusEl.textContent = '✅ Attive';
+                detailEl.innerHTML = '<div class="text-green-600 flex items-center">✅ Notifiche abilitate</div>';
+                buttonEl.style.display = 'none';
+            } else {
+                statusEl.textContent = '❌ Disabilitate';
+                detailEl.innerHTML = '<div class="text-red-600 flex items-center">❌ Notifiche disabilitate</div>';
+                buttonEl.style.display = 'inline-block';
+            }
+        }
+
+        function setTipoNotifica(tipo) {
+            state.tipoNotifica = tipo;
+            
+            document.querySelectorAll('.notifica-btn').forEach(btn => {
+                btn.className = 'notifica-btn bg-gray-200 text-gray-700 hover:bg-gradient-info hover:text-white px-6 py-3 rounded-full font-bold transition-all duration-300 hover-scale';
+            });
+            
+            event.target.className = 'notifica-btn bg-gradient-primary text-white px-6 py-3 rounded-full font-bold transition-all duration-300 hover-scale glow';
+            
+            const tipoText = tipo === 'giorno_prima' ? 'Il Giorno Prima ⭐' : 'La Mattina Stessa 🌅';
+            event.target.innerHTML = tipoText;
+            
+            const messaggi = {
+                'giorno_prima': '📅 Perfetto! Ti avviseremo il giorno prima che iniziano le attività PCTO!',
+                'stesso_giorno': '🌅 Ottimo! Ti avviseremo la mattina stessa del PCTO!'
+            };
+            
+            showToast(messaggi[tipo], 'success');
+        }
+
+        function startNotificationCheck() {
+            if (!state.notificheAbilitate) return;
+            
+            setInterval(() => {
+                checkNotifications();
+            }, 60000); // Controlla ogni minuto
+        }
+
+        function checkNotifications() {
+            if (!state.notificheAbilitate || state.classiSelezionate.length === 0) return;
+            
+            const oggi = new Date();
+            const attivitaRelevanti = pctoData.attivita.filter(att => 
+                state.classiSelezionate.includes(att.classe)
+            );
+
+            attivitaRelevanti.forEach(attivita => {
+                const dataAttivita = new Date(attivita.data);
+                
+                // Controlla se è il giorno giusto per la notifica
+                let dovrebbeNotificare = false;
+                
+                if (state.tipoNotifica === 'giorno_prima') {
+                    // Il giorno prima alle 18:00
+                    const ieri = new Date(dataAttivita);
+                    ieri.setDate(ieri.getDate() - 1);
+                    ieri.setHours(18, 0, 0, 0);
+                    
+                    // Se è il momento giusto (±30 minuti di tolleranza)
+                    const diffMinuti = Math.abs(oggi.getTime() - ieri.getTime()) / (1000 * 60);
+                    dovrebbeNotificare = diffMinuti <= 30;
+                } else if (state.tipoNotifica === 'stesso_giorno') {
+                    // Lo stesso giorno alle 7:30
+                    const stamattina = new Date(dataAttivita);
+                    stamattina.setHours(7, 30, 0, 0);
+                    
+                    const diffMinuti = Math.abs(oggi.getTime() - stamattina.getTime()) / (1000 * 60);
+                    dovrebbeNotificare = diffMinuti <= 30;
+                }
+
+                // Invia notifica se necessario
+                if (dovrebbeNotificare && !state.notificheInviate.has(attivita.id)) {
+                    const quando = state.tipoNotifica === 'giorno_prima' ? 'domani' : 'oggi';
+                    
+                    new Notification(`🎯 PCTO ${attivita.classe || "Classe"}`, {
+                        body: `La classe ${attivita.classe || "Classe"} inizia il PCTO ${quando} (${attivita.dataString || ""})! 📚✨`,
+                        icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">🎓</text></svg>',
+                        tag: `pcto-${attivita.id}`,
+                        requireInteraction: true // Mantiene la notifica visibile più a lungo
+                    });
+                    
+                    state.notificheInviate.add(attivita.id);
+                    document.getElementById('notificheInviate').textContent = state.notificheInviate.size;
+                    
+                    // Salva le notifiche inviate
+                    localStorage.setItem('pcto-notifiche-inviate', JSON.stringify([...state.notificheInviate]));
+                }
+            });
+        }
+
+        // Toast notifications
+        function showToast(message, type = 'info') {
+            const toast = document.getElementById('toast');
+            const messageEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+            
+            messageEl.textContent = message;
+            
+            // Icone e colori per tipo
+            const config = {
+                success: { icon: '🎉', gradient: 'bg-gradient-success' },
+                warning: { icon: '⚠️', gradient: 'bg-gradient-warning' },
+                error: { icon: '❌', gradient: 'bg-gradient-secondary' },
+                info: { icon: '✨', gradient: 'bg-gradient-primary' }
+            };
+            
+            const currentConfig = config[type] || config.info;
+            iconEl.textContent = currentConfig.icon;
+            
+            // Rimuovi le classi di gradiente precedenti
+            toast.className = toast.className.replace(/bg-gradient-\w+/g, '');
+            toast.classList.add(currentConfig.gradient);
+            
+            // Mostra toast con animazione
+            toast.style.transform = 'translateX(0)';
+            toast.classList.add('hover-glow');
+            
+            // Nascondi automaticamente dopo 4 secondi
+            setTimeout(() => {
+                hideToast();
+            }, 4000);
+        }
+
+        function hideToast() {
+            const toast = document.getElementById('toast');
+            toast.style.transform = 'translateX(100%)';
+            toast.classList.remove('hover-glow');
+        }
+    </script>
+</body>
+</html>
